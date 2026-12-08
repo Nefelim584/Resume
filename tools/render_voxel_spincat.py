@@ -193,15 +193,18 @@ def main():
     standing = skin(*sculpt(0))
     tucked = skin(*sculpt(1), voxel_size=SPIN_VOXEL_SIZE)
     still = render(standing, radians(-27), radians(13), 0, 6.1, (-.5, 3, 21.5))
-    frames, durations = [], []
+    spin_frames, spin_durations = [], []
+    lead_in = tail = 0
     with Image.open(assets / 'spincat.webp') as ref:
         for i in range(ref.n_frames):
             ref.seek(i)
             ref.load()
             duration = ref.info['duration']
-            if not 29 <= i <= 82:
-                frames.append(still)
-                durations.append(duration)
+            if i < 29:
+                lead_in += duration
+                continue
+            if i > 82:
+                tail += duration
                 continue
             # The original holds the upright photo, cuts to a fast loaf spin, then cuts back.
             # Sample twice during the spin so the rapid turns don't strobe at half speed.
@@ -211,12 +214,16 @@ def main():
                 yaw = radians(-127 + tick*360 + 54*sin(pi*phase)**2)
                 elevation = radians(16 + 8*sin(2*pi*phase))
                 roll = radians(6*sin(2*pi*tick) + 3*cos(4*pi*phase))
-                frames.append(render(tucked, yaw, elevation, roll, 4.95, (0, 3.5, 20),
-                                     8*sin(2*pi*phase), voxel_size=SPIN_VOXEL_SIZE))
-                durations.append(duration//2)
+                spin_frames.append(render(tucked, yaw, elevation, roll, 4.95, (0, 3.5, 20),
+                                          8*sin(2*pi*phase), voxel_size=SPIN_VOXEL_SIZE))
+                spin_durations.append(duration//2)
     still.save(assets / 'spincat-voxel-still.webp', quality=94)
-    frames[0].save(assets / 'spincat-voxel.webp', save_all=True, append_images=frames[1:],
-                   duration=durations, loop=0, quality=86)
+    still.save(assets / 'spincat-voxel.webp', save_all=True, append_images=[*spin_frames, still],
+               duration=[lead_in, *spin_durations, tail], loop=0, quality=86)
+    # The homepage starts spinning immediately and ends on the standing pose.
+    spin_frames[0].save(assets / 'spincat-voxel-spin.webp', save_all=True,
+                        append_images=[*spin_frames[1:], still],
+                        duration=[*spin_durations, 60], loop=1, quality=86)
 
 
 if __name__ == '__main__':

@@ -1,8 +1,6 @@
 (() => {
   const translations = {
     en: {
-      pauseAnimation: "Pause animation",
-      playAnimation: "Play animation",
       copySuccess: "Copied:",
       copyFailure: "Email:",
     },
@@ -19,8 +17,7 @@
       pageNavigation: "Навигация по странице",
       viewProjects: "Смотреть проекты",
       contact: "Контакты",
-      pauseAnimation: "Пауза",
-      playAnimation: "Продолжить",
+      petCat: "Погладить кота. Нажмите десять раз подряд, чтобы он закрутился.",
       featuredProjects: "Избранные проекты",
       photoTo3d: "Преобразует фотографии мебели и архитектурных объектов в редактируемые сцены Blender и модели GLB. Мультимодальная модель извлекает типизированные параметры, детерминированный компилятор строит сцену, а IoU силуэтов оценивает совпадение рендеров с фотографиями по ракурсам.",
       meetSummary: "Приложение для macOS записывает звук микрофона и системы на отдельные дорожки. Локальная транскрипция, разделение спикеров и суммаризация превращают встречи в заметки Markdown с решениями и задачами.",
@@ -52,8 +49,7 @@
       pageNavigation: "Navigation sur la page",
       viewProjects: "Voir les projets",
       contact: "Contact",
-      pauseAnimation: "Pause",
-      playAnimation: "Reprendre",
+      petCat: "Caresser le chat. Activez dix fois de suite pour le faire tourner.",
       featuredProjects: "Sélection de projets",
       photoTo3d: "Le logiciel transforme des photos de mobilier et d’éléments architecturaux en scènes Blender modifiables et en modèles GLB. Un modèle vision-langage extrait des paramètres typés, un compilateur déterministe construit la scène et l’IoU des silhouettes mesure la correspondance avec les photos pour chaque vue.",
       meetSummary: "Cette application macOS enregistre le microphone et le son du système sur des pistes distinctes. La transcription, l’identification des locuteurs et la synthèse s’exécutent en local pour produire des notes Markdown avec les décisions et les actions à mener.",
@@ -84,20 +80,9 @@
   const email = document.querySelector("#email-link").getAttribute("href").slice("mailto:".length);
   const copyButton = document.querySelector("[data-copy]");
   const toast = document.querySelector(".toast");
-  const catToggle = document.querySelector("[data-cat-toggle]");
-  const catImage = document.querySelector("[data-cat-animation]");
-  const catScene = document.querySelector(".hero-cat");
-  const catAnimated = catImage.dataset.animatedSrc;
-  const catStill = catImage.getAttribute("src");
   let locale = "en";
   let copySucceeded = false;
   let toastTimer;
-  let catPaused = false;
-  let catVisible = true;
-
-  const refreshCatLabel = () => {
-    catToggle.textContent = translations[locale][catPaused ? "playAnimation" : "pauseAnimation"];
-  };
 
   const updateCopyToast = () => {
     const strings = translations[locale];
@@ -117,7 +102,6 @@
       if (attr) node.setAttribute(attr, value);
       else node.textContent = value;
     }
-    refreshCatLabel();
     if (toast.classList.contains("show")) updateCopyToast();
   };
 
@@ -166,36 +150,70 @@
   });
   copyButton.hidden = false;
 
+  const cat = document.querySelector("[data-cat]");
+  const catImage = cat.querySelector("img");
+  const catStill = catImage.getAttribute("src");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const spinDuration = 3660; // 3600 ms of motion and the final standing frame.
+  let presses = 0;
+  let stretch;
+  let activeSpin;
 
-  const showCat = (animate) => {
-    const source = animate ? catAnimated : catStill;
-    if (catImage.getAttribute("src") !== source) catImage.src = source;
+  const stopSpin = () => {
+    const spin = activeSpin;
+    activeSpin = undefined;
+    if (!spin) return;
+    clearTimeout(spin.timer);
+    catImage.src = catStill;
   };
 
-  const syncCat = () => {
-    showCat(!reduceMotion.matches && !catPaused && catVisible && !document.hidden);
+  const playSpin = async () => {
+    const spin = {};
+    activeSpin = spin;
+    catImage.src = cat.dataset.spinSrc;
+    try {
+      await catImage.decode();
+    } catch {
+      if (activeSpin === spin) stopSpin();
+      return;
+    }
+    if (activeSpin === spin) spin.timer = setTimeout(stopSpin, spinDuration);
   };
 
-  const syncMotionPreference = () => {
-    catToggle.hidden = reduceMotion.matches;
-    refreshCatLabel();
-    syncCat();
-  };
+  cat.addEventListener("click", () => {
+    if (stretch) {
+      stretch.currentTime = 0;
+      stretch.play();
+    } else {
+      stretch = catImage.animate([
+        { transform: "none" },
+        { transform: "scale(.91, 1.24)", offset: .18 },
+        { transform: "none" },
+      ], { duration: 1000, easing: "ease-out" });
+    }
 
-  catToggle.addEventListener("click", () => {
-    catPaused = !catPaused;
-    refreshCatLabel();
-    syncCat();
+    if (activeSpin) return;
+    if (++presses === 10) {
+      presses = 0;
+      playSpin();
+    }
   });
 
-  new IntersectionObserver(([entry]) => {
-    catVisible = entry.isIntersecting;
-    syncCat();
-  }).observe(catScene);
+  document.addEventListener("click", (event) => {
+    if (!cat.contains(event.target)) presses = 0;
+  });
 
-  document.addEventListener("visibilitychange", syncCat);
+  cat.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.repeat) event.preventDefault();
+  });
 
+  const syncMotionPreference = () => {
+    cat.disabled = reduceMotion.matches;
+    if (!cat.disabled) return;
+    presses = 0;
+    stretch?.cancel();
+    stopSpin();
+  };
   reduceMotion.addEventListener("change", syncMotionPreference);
   syncMotionPreference();
 })();
