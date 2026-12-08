@@ -23,6 +23,18 @@ python3 -m http.server 8000
 
 Открыть http://localhost:8000
 
+## Тесты
+
+Локально нужны Node.js 22 и Python 3:
+
+```bash
+npm ci
+npx playwright install chromium webkit
+npm test
+```
+
+GitHub Actions запускает те же тесты в Chromium и WebKit при пуше в `main` и в pull request. CI проверяет интерактивность котика, смену цвета фоновых волн, прокрутку и режим уменьшенного движения. Публикация сайта в workflow не входит.
+
 ## Публикация на GitHub Pages
 
 **Вариант A — сайт пользователя** (`https://<username>.github.io`):
