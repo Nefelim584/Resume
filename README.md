@@ -1,31 +1,29 @@
-# Сайт-визитка
+# Portfolio website
 
-Резюме-визитка Grigorii Danilin, Junior ML / AI Engineer, на русском, английском и французском. Без сборки, фреймворков и бэкенда: `index.html`, локальные скрипты, `favicon.svg` и ассеты в `assets/`.
+A résumé and portfolio for Grigorii Danilin, a Junior ML / AI Engineer. The site is available in English, Russian, and French. It uses plain HTML, CSS, and JavaScript, with no build step, framework, or backend.
 
-## Что внутри
+## Features
 
-- проекты Photo-to-3D Studio, MeetSummary, Heretic и Daily Digest, навыки и контакты;
-- переключатель языка на первом экране запоминает выбор в браузере. Английский используется по умолчанию и остаётся доступен без JavaScript;
-- светлая палитра с мятно-голубыми градиентами от `#0FFFBF`;
-- редкие волны из цветных кубиков меняют оттенок фона позади карточек. При `prefers-reduced-motion` фон остаётся статичным;
-- интерактивный воксельный Spincat без подложки: обводка при наведении, растяжение при нажатии и вращение после десяти нажатий подряд;
-- навигация по проектам и контактам;
-- отдельная кнопка **Copy email** с тостом; обычная ссылка **Email** работает без JS;
-- адаптив под мобильные;
-- при `prefers-reduced-motion` и без JavaScript вместо анимации виден статичный первый кадр Spincat;
-- шрифт Manrope с Google Fonts (есть системный fallback).
+- Projects: Photo-to-3D Studio, MeetSummary, Heretic, and Daily Digest, plus skills and contact information.
+- A language selector that remembers your choice in the browser. The site defaults to English and remains readable without JavaScript.
+- A light palette built around mint `#0FFFBF` and light blue gradients.
+- Occasional waves of colored cubes tint the background behind the cards. The background stays static with `prefers-reduced-motion`.
+- An interactive voxel Spincat with no separate backdrop: it glows on hover, stretches when pressed, and spins after ten consecutive presses.
+- A responsive layout with shortcuts to the projects and contact sections.
+- A **Copy email** button with a confirmation message. The regular **Email** link works without JavaScript.
+- Manrope from Google Fonts, with a system font fallback.
 
-## Локальный просмотр
+## Local preview
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Открыть http://localhost:8000
+Open [http://localhost:8000](http://localhost:8000).
 
-## Тесты
+## Tests
 
-Локально нужны Node.js 22 и Python 3:
+Local tests require Node.js 22 and Python 3:
 
 ```bash
 npm ci
@@ -33,37 +31,37 @@ npx playwright install chromium webkit
 npm test
 ```
 
-GitHub Actions запускает те же тесты в Chromium и WebKit при пуше в `main` и в pull request. CI проверяет интерактивность котика, смену цвета фоновых волн, прокрутку и режим уменьшенного движения. Публикация сайта в workflow не входит.
+GitHub Actions runs the same Playwright tests in Chromium and WebKit on pushes to `main` and on pull requests. The tests cover the cat interactions, wave color changes, scrolling, and reduced motion. The workflow does not deploy the site.
 
-## Публикация на GitHub Pages
+## Publishing on GitHub Pages
 
-**Вариант A — сайт пользователя** (`https://<username>.github.io`):
+**Option A — user site** (`https://<username>.github.io`):
 
-1. Создайте репозиторий `<username>.github.io`.
-2. Загрузите `index.html`, `site.js`, `background-waves.js`, `favicon.svg`, `.nojekyll` и каталог `assets/` в ветку `main`.
-3. Через минуту сайт будет доступен по адресу репозитория.
+1. Create a repository named `<username>.github.io`.
+2. Add `index.html`, `site.js`, `background-waves.js`, `favicon.svg`, `.nojekyll`, and the `assets/` directory to the `main` branch.
+3. Once GitHub Pages publishes the site, open `https://<username>.github.io`.
 
-**Вариант B — любой репозиторий:**
+**Option B — project site:**
 
-1. Загрузите файлы в репозиторий.
-2. Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`.
+1. Add the site files to your repository.
+2. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
 
-## Где обновлять содержание
+## Where to update content
 
-| Что | Где |
+| What | Where |
 | --- | --- |
-| Имя | `<h1>` и `<title>`/meta в `index.html` |
-| Анимация кота | `assets/spincat-voxel-spin.webp`; статичный кадр — `assets/spincat-voxel-still.webp` |
-| Роль и описание | `.role`, `.bio` |
-| Переводы | `translations` в `site.js`; английский текст по умолчанию — в `index.html` |
-| Проекты и навыки | секции Featured Projects, Other Projects и Skills |
-| Контакты | секция Contact |
-| Почта | `href` ссылки `#email-link` — кнопка копирования берёт адрес оттуда |
-| Цвета | CSS-переменные в `:root` |
+| Name | `<h1>`, `<title>`, and metadata in `index.html` |
+| Cat animation | `assets/spincat-voxel-spin.webp`; still frame: `assets/spincat-voxel-still.webp` |
+| Role and bio | `.role` and `.bio` in `index.html` |
+| Translations | `translations` in `site.js`; default English text in `index.html` |
+| Projects and skills | The Featured Projects, Other Projects, and Skills sections in `index.html` |
+| Contact links | The Contact section in `index.html` |
+| Email address | The `href` on `#email-link`; the copy button reads the address from this link |
+| Colors | CSS custom properties in `:root` |
 
-## Заметки
+## Notes
 
-- Воксельный кот собран по [Spincat GIF](https://tenor.com/view/spincat-gif-4620048645392468202). Оригинал с зелёным фоном остался на [странице сравнения](meme-variants.html).
-- Десять нажатий считаются подряд без ограничения по времени. Нажатие в другом месте страницы сбрасывает серию. Кота можно активировать мышью, касанием или с клавиатуры.
-- При `prefers-reduced-motion` и без JavaScript кот остаётся статичным.
-- При загрузке страницы внешний запрос нужен только для Google Fonts; шрифт и анимация хранятся локально, системный шрифт остаётся доступен офлайн.
+- The voxel cat is based on the [Spincat GIF](https://tenor.com/view/spincat-gif-4620048645392468202). The original green-screen animation is still available on the [comparison page](meme-variants.html).
+- There is no time limit between presses. Clicking elsewhere on the page resets the count. The cat can be activated by mouse, touch, or keyboard.
+- The cat shows a still frame with `prefers-reduced-motion` or when JavaScript is disabled.
+- Animation assets are served locally. Google Fonts is the only external service requested when the page loads; if it is unavailable, the site uses a system font.
