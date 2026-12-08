@@ -19,7 +19,6 @@
       pageNavigation: "Навигация по странице",
       viewProjects: "Смотреть проекты",
       contact: "Контакты",
-      memeLab: "Мем-лаборатория",
       pauseAnimation: "Пауза",
       playAnimation: "Продолжить",
       featuredProjects: "Избранные проекты",
@@ -53,7 +52,6 @@
       pageNavigation: "Navigation sur la page",
       viewProjects: "Voir les projets",
       contact: "Contact",
-      memeLab: "Labo meme",
       pauseAnimation: "Pause",
       playAnimation: "Reprendre",
       featuredProjects: "Sélection de projets",
@@ -88,19 +86,14 @@
   const toast = document.querySelector(".toast");
   const catToggle = document.querySelector("[data-cat-toggle]");
   const catImage = document.querySelector("[data-cat-animation]");
-  const catScene = document.querySelector(".cat-lab");
-  const catAnimated = "assets/spincat.webp";
-  const catStill = "assets/spincat-still.webp";
+  const catScene = document.querySelector(".hero-cat");
+  const catAnimated = catImage.dataset.animatedSrc;
+  const catStill = catImage.getAttribute("src");
   let locale = "en";
   let copySucceeded = false;
   let toastTimer;
   let catPaused = false;
   let catVisible = true;
-
-  for (const source of [catAnimated, catStill]) {
-    const image = new Image();
-    image.src = source;
-  }
 
   const refreshCatLabel = () => {
     catToggle.textContent = translations[locale][catPaused ? "playAnimation" : "pauseAnimation"];

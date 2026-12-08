@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Lab — четыре варианта кота</title>
+  <meta name="color-scheme" content="light">
+  <style>
+    :root {
+      --ink: #122f34;
+      --muted: #36585b;
+      --mint: #0fffbf;
+      --paper: #f5fcf9;
+      --focus: #4832a7;
+      --gradient: linear-gradient(125deg, var(--mint), #a1ffe4 58%, #b4edff);
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: clamp(14px, 4vw, 52px);
+      background: radial-gradient(circle, #c8e3dc 1px, transparent 1px) 0 0 / 20px 20px, var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 "Manrope", system-ui, sans-serif;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    main {
+      display: grid;
+      gap: clamp(22px, 4vw, 36px);
+      max-inline-size: 1120px;
+      margin-inline: auto;
+    }
+
+    header {
+      padding: clamp(20px, 4vw, 40px);
+      border: 2px solid var(--ink);
+      background: var(--gradient);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .eyebrow,
+    .badge,
+    .meta {
+      font-family: var(--mono);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-inline-size: 16ch;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.06em;
+    }
+
+    header p {
+      max-inline-size: 62ch;
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+
+    .back {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+    }
+
+    .card {
+      min-inline-size: 0;
+      padding: 12px;
+      border: 2px solid var(--ink);
+      background: #fafffd;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .card__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-block-size: 30px;
+      margin-block-end: 8px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .badge {
+      padding: 3px 6px;
+      border: 1px solid var(--ink);
+      background: var(--mint);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    .stage {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      background: #00fe01;
+    }
+
+    .stage picture,
+    .stage img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    .stage img {
+      object-fit: contain;
+    }
+
+    .pixelated {
+      image-rendering: pixelated;
+    }
+
+    .pixel-spin {
+      transform: scale(.75);
+      transform-origin: 50% 50%;
+      animation: pixel-spin 6.432s steps(96, end) infinite;
+    }
+
+    @keyframes pixel-spin {
+      from { transform: rotate(0turn) scale(.75); }
+      to { transform: rotate(1turn) scale(.75); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pixel-spin { animation: none; }
+    }
+
+    .meta {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .7rem;
+      line-height: 1.5;
+    }
+
+    .caption {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-block-start: 4px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 660px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Meme Lab · ветка 32binGif</p>
+      <h1>Кот: четыре варианта</h1>
+      <p>Оригинальный Spincat, кот из объёмных кубиков, 3D low-poly и плоский пиксель-кот. У всех цикл около 6,4 с и один зелёный фон <code>#00fe01</code>.</p>
+      <p><a class="back" href="index.html">← Вернуться на основной сайт</a></p>
+    </header>
+
+    <section class="grid" aria-label="Варианты анимации кота">
+      <article class="card">
+        <div class="card__head">
+          <h2>Сейчас · Spincat</h2>
+          <span class="badge">WEBP · 96</span>
+        </div>
+        <div class="stage">
+          <picture>
+            <source srcset="assets/spincat-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="assets/spincat.webp" width="498" height="498" alt="Анимированный Spincat">
+          </picture>
+        </div>
+        <p class="meta">6,42 с · 426 КБ · исходная гифка</p>
+        <p class="caption">Эталон движения: оригинальный Spincat с Tenor, замедленный ×2.</p>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <h2>Spincat из кубиков</h2>
+          <span class="badge">ВОКСЕЛИ · 3D</span>
+        </div>
+        <div class="stage">
+          <picture>
+            <source srcset="assets/spincat-voxel-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="assets/spincat-voxel.webp" width="360" height="360" alt="Полосатый Spincat, собранный из мелких объёмных кубиков">
+          </picture>
+        </div>
+        <p class="meta">6,42 с · 360×360</p>
+        <p class="caption">Этот кот собран по оригиналу слева: сначала стоит, затем поджимает лапы и быстро вращается. Кубики — геометрия, а не фильтр поверх гифки.</p>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <h2>3D low-poly</h2>
+          <span class="badge">WEBP · 96</span>
+        </div>
+        <div class="stage">
+          <picture>
+            <source srcset="assets/experiments/spincat-lowpoly-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="assets/experiments/spincat-lowpoly.webp" width="166" height="166" alt="Вращающийся 3D low-poly кот" class="pixelated">
+          </picture>
+        </div>
+        <p class="meta">6,43 с · 298 КБ · Blender Workbench</p>
+        <p class="caption">Кот из примитивов по пропорциям и окрасу гифки: низкий корпус, крупные уши, полосы, зелёные глаза. Не Sketchfab-модель. Рендер 166×166, полный оборот с покачиванием.</p>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <h2>Пиксель-кот</h2>
+          <span class="badge">CSS · 1 кадр</span>
+        </div>
+        <div class="stage">
+          <img src="assets/experiments/pixel-cat.webp" width="498" height="498" alt="Пиксельный кот, вращающийся через CSS" class="pixelated pixel-spin">
+        </div>
+        <p class="meta">498×498 · 0,9 КБ · rotate 360°</p>
+        <p class="caption">Нарисован с нуля в сетке 83×83 и увеличен 6×. Вращение 2D, 96 шагов за 6,43 с.</p>
+      </article>
+    </section>
+
+    <footer>
+      <p>Экспериментальная страница ветки <code>32binGif</code>; основные файлы сайта не изменены.</p>
+      <p><a class="back" href="index.html">index.html</a></p>
+    </footer>
+  </main>
+</body>
+</html>

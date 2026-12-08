@@ -94,26 +94,21 @@
       font: inherit;
     }
 
-    .status,
-    .cat-lab__label {
+    .status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      margin: 0;
+      padding: 6px 8px;
+      border: 1px solid var(--ink);
+      background: #e7fff5;
       color: var(--ink);
       font: 700 .75rem/1.3 var(--mono);
       letter-spacing: .06em;
       text-transform: uppercase;
     }
 
-    .status {
-      margin: 0;
-      padding: 6px 8px;
-      border: 1px solid var(--ink);
-      background: #e7fff5;
-    }
-
-    .status::before,
-    .cat-lab__label::before {
+    .status::before {
       content: "";
       inline-size: 8px;
       block-size: 8px;
@@ -141,35 +136,17 @@
       color: var(--muted);
     }
 
-    .cat-lab {
-      min-inline-size: 0;
-      padding: 10px;
-      border: 2px solid var(--ink);
-      background: #fafffd;
-      box-shadow: 4px 4px 0 var(--ink);
+    .hero-cat {
+      display: grid;
+      justify-items: center;
+      justify-self: center;
+      inline-size: min(100%, 340px);
     }
 
-    .cat-lab__bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      min-block-size: 36px;
-      margin-block-end: 8px;
-    }
-
-    .cat-stage {
-      overflow: hidden;
-      border: 1px solid var(--ink);
-      background: #00fe01;
-    }
-
-    .cat-stage picture,
-    .cat-stage img {
+    .hero-cat img {
       display: block;
       inline-size: 100%;
-      height: auto;
+      block-size: auto;
     }
 
     .resume-section {
@@ -295,6 +272,7 @@
     .cat-toggle {
       min-block-size: 36px;
       padding: 3px 8px;
+      background: transparent;
       font: 700 .75rem/1.3 var(--mono);
     }
 
@@ -328,6 +306,10 @@
       h1 {
         max-inline-size: 14ch;
       }
+
+      .hero-cat {
+        max-inline-size: 240px;
+      }
     }
   </style>
 </head>
@@ -355,17 +337,10 @@
         </nav>
       </div>
 
-      <div class="cat-lab">
-        <div class="cat-lab__bar">
-          <span class="cat-lab__label" data-i18n="memeLab">Meme Lab</span>
-          <button class="btn cat-toggle" type="button" data-cat-toggle hidden>Pause animation</button>
-        </div>
-        <div class="cat-stage" aria-hidden="true">
-          <picture>
-            <source srcset="assets/spincat-still.webp" media="(prefers-reduced-motion: reduce)">
-            <img src="assets/spincat.webp" width="498" height="498" alt="" data-cat-animation>
-          </picture>
-        </div>
+      <div class="hero-cat">
+        <img src="assets/spincat-voxel-still.webp" data-animated-src="assets/spincat-voxel.webp"
+             width="360" height="360" alt="" data-cat-animation>
+        <button class="btn cat-toggle" type="button" data-cat-toggle hidden>Pause animation</button>
       </div>
 
     </header>
