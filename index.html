@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title">Grigorii Danilin — Junior ML / AI Engineer</title>
+  <meta name="description" data-i18n="description" data-i18n-attr="content" content="Grigorii Danilin, a Junior ML / AI Engineer in Paris working on local-first ML, multimodal pipelines, and on-device inference.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0fffbf">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" data-i18n="ogLocale" data-i18n-attr="content" content="en_GB">
+  <meta property="og:title" data-i18n="title" data-i18n-attr="content" content="Grigorii Danilin — Junior ML / AI Engineer">
+  <meta property="og:description" data-i18n="ogDescription" data-i18n-attr="content" content="Selected projects in photo-to-3D reconstruction, on-device speech, and ML infrastructure.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="site.js" defer></script>
+  <style>
+    :root {
+      --ink: #122f34;
+      --muted: #36585b;
+      --mint: #0fffbf;
+      --paper: #f5fcf9;
+      --line: #b6d8d0;
+      --focus: #4832a7;
+      --gradient: linear-gradient(125deg, var(--mint), #a1ffe4 58%, #b4edff);
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(14px, 4vw, 52px);
+      background: radial-gradient(circle, #c8e3dc 1px, transparent 1px) 0 0 / 20px 20px, var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 "Manrope", system-ui, sans-serif;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .stage {
+      display: grid;
+      gap: clamp(36px, 6vw, 72px);
+      max-inline-size: 1120px;
+      margin-inline: auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+      align-items: center;
+      gap: clamp(16px, 3vw, 32px) clamp(24px, 5vw, 60px);
+      padding: clamp(20px, 5vw, 56px);
+      border: 2px solid var(--ink);
+      background: var(--gradient);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .hero-toolbar {
+      display: flex;
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+    }
+
+    .language-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 700 .8rem/1.3 var(--mono);
+    }
+
+    .language-picker[hidden] {
+      display: none;
+    }
+
+    .language-picker select {
+      min-block-size: 44px;
+      padding: 6px 8px;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .status,
+    .cat-lab__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font: 700 .75rem/1.3 var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .status {
+      margin: 0;
+      padding: 6px 8px;
+      border: 1px solid var(--ink);
+      background: #e7fff5;
+    }
+
+    .status::before,
+    .cat-lab__label::before {
+      content: "";
+      inline-size: 8px;
+      block-size: 8px;
+      border: 1px solid var(--ink);
+      background: var(--mint);
+    }
+
+    h1 {
+      max-inline-size: 9ch;
+      margin: 0;
+      font-size: clamp(2.45rem, 6.7vw, 5.25rem);
+      font-weight: 800;
+      letter-spacing: -.07em;
+      line-height: .98;
+    }
+
+    .role {
+      margin: 16px 0 0;
+      font-weight: 800;
+    }
+
+    .bio {
+      max-inline-size: 45ch;
+      margin: 8px 0 22px;
+      color: var(--muted);
+    }
+
+    .cat-lab {
+      min-inline-size: 0;
+      padding: 10px;
+      border: 2px solid var(--ink);
+      background: #fafffd;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .cat-lab__bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-block-size: 36px;
+      margin-block-end: 8px;
+    }
+
+    .cat-stage {
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      background: #00fe01;
+    }
+
+    .cat-stage picture,
+    .cat-stage img {
+      display: block;
+      inline-size: 100%;
+      height: auto;
+    }
+
+    .resume-section {
+      min-inline-size: 0;
+      scroll-margin-top: 20px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.55rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.04em;
+    }
+
+    .projects,
+    .skills {
+      display: grid;
+      gap: 12px;
+    }
+
+    .projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects h2,
+    .project--feature {
+      grid-column: 1 / -1;
+    }
+
+    .projects h2 {
+      margin-block-end: 2px;
+    }
+
+    .project,
+    .skills > div {
+      padding: clamp(16px, 3vw, 28px);
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .project--feature {
+      border-color: #75b7aa;
+      border-inline-start: 5px solid #008b70;
+      background: linear-gradient(120deg, #d6fff0, #f8fffe 64%);
+    }
+
+    .project h3 {
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+
+    .project a {
+      color: #075f54;
+      text-underline-offset: .18em;
+    }
+
+    .project a:hover {
+      color: var(--focus);
+    }
+
+    .project p,
+    .skills dd {
+      max-inline-size: 75ch;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .skills {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0;
+    }
+
+    .skills dt {
+      margin-block-end: 4px;
+      font-weight: 800;
+    }
+
+    .contact {
+      padding: clamp(16px, 3vw, 28px);
+      border: 1px solid var(--line);
+      background: linear-gradient(125deg, #defcf1, #e7faff);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 44px;
+      padding: 6px 13px;
+      border: 1px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .btn[hidden] {
+      display: none;
+    }
+
+    .btn--primary {
+      background: var(--ink);
+      color: #f5fffc;
+    }
+
+    .btn:not(.btn--primary):hover {
+      background: var(--mint);
+    }
+
+    .btn--primary:hover {
+      background: #075f54;
+    }
+
+    .cat-toggle {
+      min-block-size: 36px;
+      padding: 3px 8px;
+      font: 700 .75rem/1.3 var(--mono);
+    }
+
+    .toast {
+      position: fixed;
+      inset: auto auto 18px 50%;
+      inline-size: max-content;
+      max-inline-size: calc(100% - 28px);
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      background: var(--mint);
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 720px) {
+      .hero,
+      .projects,
+      .skills {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      h1 {
+        max-inline-size: 14ch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <header class="hero">
+      <div class="hero-toolbar">
+        <p class="status" data-i18n="status">Open to junior roles</p>
+        <label class="language-picker" data-language-picker hidden>
+          <span data-i18n="language">Language</span>
+          <select id="language-select">
+            <option value="ru" lang="ru">Русский</option>
+            <option value="en" lang="en" selected>English</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+        </label>
+      </div>
+      <div>
+        <h1 data-i18n="name">Grigorii Danilin</h1>
+        <p class="role" data-i18n="role">Junior ML / AI Engineer · Paris, France</p>
+        <p class="bio" data-i18n="bio">I build local-first ML systems, from vision-language pipelines that turn photos into editable 3D assets to on-device speech and language model inference.</p>
+        <nav class="links" aria-label="On this page" data-i18n="pageNavigation" data-i18n-attr="aria-label">
+          <a class="btn btn--primary" href="#projects" data-i18n="viewProjects">View Projects</a>
+          <a class="btn" href="#contact" data-i18n="contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="cat-lab">
+        <div class="cat-lab__bar">
+          <span class="cat-lab__label" data-i18n="memeLab">Meme Lab</span>
+          <button class="btn cat-toggle" type="button" data-cat-toggle hidden>Pause animation</button>
+        </div>
+        <div class="cat-stage" aria-hidden="true">
+          <picture>
+            <source srcset="assets/spincat-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="assets/spincat.webp" width="498" height="498" alt="" data-cat-animation>
+          </picture>
+        </div>
+      </div>
+
+    </header>
+
+    <section class="resume-section projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" data-i18n="featuredProjects">Featured Projects</h2>
+      <article class="project project--feature">
+        <h3><a href="https://github.com/Nefelim584/3D_proj">Photo-to-3D Studio</a></h3>
+        <p data-i18n="photoTo3d">Turns reference photos of furniture and architectural objects into editable Blender scenes and GLB assets. A vision-language model extracts typed parameters, a deterministic compiler builds the scene, and per-view silhouette IoU measures how closely the renders match the references.</p>
+      </article>
+      <article class="project">
+        <h3><a href="https://github.com/Nefelim584/MeetSummary">MeetSummary</a></h3>
+        <p data-i18n="meetSummary">A macOS app that records microphone and system audio on separate tracks. On-device transcription, speaker diarization, and summarization turn meetings into Markdown notes with decisions and action items.</p>
+      </article>
+      <article class="project">
+        <h3><a href="https://github.com/Nefelim584/ablit_proof" data-i18n="hereticTitle">Heretic — Apple Silicon backend</a></h3>
+        <p data-i18n="heretic">Extended a fork of Heretic to run local language-model workloads on Apple Silicon with PyTorch MPS. The work covers Metal memory limits, CPU dequantization for FP8 checkpoints, and a smoke test for the MPS execution path.</p>
+      </article>
+    </section>
+
+    <section class="resume-section" aria-labelledby="other-projects-title">
+      <h2 id="other-projects-title" data-i18n="otherProjects">Other Projects</h2>
+      <article class="project">
+        <h3><a href="https://github.com/Nefelim584/Daily_digest">Daily Digest</a></h3>
+        <p data-i18n="dailyDigest">A Rust pipeline that collects AI and tech news and groups related articles with TF-IDF. TextRank builds extractive summaries without relying on a cloud LLM.</p>
+      </article>
+    </section>
+
+    <section class="resume-section" aria-labelledby="skills-title">
+      <h2 id="skills-title" data-i18n="skills">Skills</h2>
+      <dl class="skills">
+        <div>
+          <dt data-i18n="mlNlp">ML &amp; NLP</dt>
+          <dd data-i18n="mlNlpTools">Python, PyTorch, Hugging Face Transformers, vision-language models, TF-IDF</dd>
+        </div>
+        <div>
+          <dt data-i18n="onDevice">On-device inference</dt>
+          <dd data-i18n="onDeviceTools">PyTorch MPS, llama.cpp, speech recognition and speaker diarization</dd>
+        </div>
+        <div>
+          <dt data-i18n="systems">Systems &amp; tooling</dt>
+          <dd>Rust, Swift, Docker, Git, pytest</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="resume-section contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="contact">Contact</h2>
+      <div class="links">
+        <a class="btn" href="https://github.com/Nefelim584">GitHub</a>
+        <a class="btn" href="https://huggingface.co/Nefelim584">Hugging Face</a>
+        <a class="btn" href="https://www.kaggle.com/mrgrin548">Kaggle</a>
+        <a class="btn" id="email-link" href="mailto:mr.grin584@gmail.com" data-i18n="email">Email</a>
+        <button class="btn" type="button" data-copy data-i18n="copyEmail" hidden>Copy email</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
