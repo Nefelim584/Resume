@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="site.js" defer></script>
+  <script src="background-waves.js" defer></script>
   <style>
     :root {
       --ink: #122f34;
@@ -24,7 +25,8 @@
       --paper: #f5fcf9;
       --line: #b6d8d0;
       --focus: #4832a7;
-      --gradient: linear-gradient(125deg, var(--mint), #a1ffe4 58%, #b4edff);
+      --gradient: radial-gradient(ellipse at 12% 27%, var(--mint), #aaffdf 39%, transparent 72%),
+                  linear-gradient(120deg, #ddfff3, #f3fcf8 65%, #e1f7ff);
       --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
     }
 
@@ -35,9 +37,20 @@
     body {
       margin: 0;
       padding: clamp(14px, 4vw, 52px);
+      isolation: isolate;
       background: radial-gradient(circle, #c8e3dc 1px, transparent 1px) 0 0 / 20px 20px, var(--paper);
       color: var(--ink);
       font: 1rem/1.6 "Manrope", system-ui, sans-serif;
+    }
+
+    .background-waves {
+      position: fixed;
+      inset: 0;
+      /* Opaque cards cover this layer without a scroll-dependent mask. */
+      z-index: -1;
+      inline-size: 100%;
+      block-size: 100%;
+      pointer-events: none;
     }
 
     :focus-visible {
@@ -219,8 +232,9 @@
       text-underline-offset: .18em;
     }
 
-    .project a:hover {
-      color: var(--focus);
+    .project a:is(:hover, :focus-visible) {
+      text-decoration-color: var(--focus);
+      text-decoration-thickness: 2px;
     }
 
     .project p,
@@ -322,6 +336,7 @@
   </style>
 </head>
 <body>
+  <canvas class="background-waves" aria-hidden="true" hidden></canvas>
   <main class="stage">
     <header class="hero">
       <div class="hero-toolbar">
