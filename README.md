@@ -31,20 +31,12 @@ npx playwright install chromium webkit
 npm test
 ```
 
-GitHub Actions runs the same Playwright tests in Chromium and WebKit on pushes to `main` and on pull requests. The tests cover the cat interactions, wave color changes, scrolling, and reduced motion. The workflow does not deploy the site.
+GitHub Actions runs the same Playwright tests in Chromium and WebKit on pushes to `main` and on pull requests. The tests cover the cat interactions, wave color changes, scrolling, and reduced motion. The workflow deploys to GitHub Pages after the tests pass on `main`.
 
 ## Publishing on GitHub Pages
 
-**Option A — user site** (`https://<username>.github.io`):
-
-1. Create a repository named `<username>.github.io`.
-2. Add `index.html`, `site.js`, `background-waves.js`, `favicon.svg`, `.nojekyll`, and the `assets/` directory to the `main` branch.
-3. Once GitHub Pages publishes the site, open `https://<username>.github.io`.
-
-**Option B — project site:**
-
-1. Add the site files to your repository.
-2. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
+In **Settings → Pages**, select **GitHub Actions** as the source. Pushes to `main`
+run the tests before deploying to [the live site](https://nefelim584.github.io/Resume/).
 
 ## Where to update content
 
